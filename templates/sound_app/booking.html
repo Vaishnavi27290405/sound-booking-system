@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book Chintamani Sound Rig | Official Online Booking Engine{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <div class="contact-pill-header">
+      <i class="bi bi-calendar2-check-fill"></i> Instant Rig Reservation Desk &bull; Satara
+    </div>
+    <h1 class="brand-title display-4 fw-bold text-white mb-2">
+      Book Chintamani Sound Rig
+    </h1>
+    <p class="text-muted mx-auto" style="max-width: 720px; font-size: 1.05rem;">
+      Lock your date with official Lloyd Lee Dolby acoustics. Fill in event particulars below to generate your booking and proceed to real-time UPI payment.
+    </p>
+  </div>
+
+  <form method="post" action="{% url 'booking' %}" id="bookingMasterForm">
+    {% csrf_token %}
+    
+    <div class="row g-4">
+      
+      <!-- Left Column: Comprehensive Booking Form -->
+      <div class="col-lg-8">
+        
+        <!-- Step 1: Customer Contact -->
+        <div class="cyber-card mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+            <span class="badge bg-primary rounded-circle" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;">1</span>
+            <h5 class="text-white fw-bold mb-0">Organizer / Client Details</h5>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name / Mandal Head <span class="text-neon-pink">*</span></label>
+              {{ form.full_name }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Primary Mobile Number <span class="text-neon-pink">*</span></label>
+              {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Alternative Contact No.</label>
+              {{ form.alt_phone }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email Address (for Gatepass &amp; Invoice)</label>
+              {{ form.email }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Occasion & Schedule -->
+        <div class="cyber-card mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+            <span class="badge bg-primary rounded-circle" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;">2</span>
+            <h5 class="text-white fw-bold mb-0">Occasion &amp; Timing Schedule</h5>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Select Occasion Type <span class="text-neon-pink">*</span></label>
+              {{ form.occasion }}
+            </div>
+            <div class="col-md-6" id="customOccasionWrap">
+              <label class="form-label">Custom Occasion Specifics</label>
+              {{ form.custom_occasion }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Event Date <span class="text-neon-pink">*</span></label>
+              {{ form.event_date }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Rig Setup / Start Time</label>
+              {{ form.start_time }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Expected Finish Time</label>
+              {{ form.end_time }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Estimated Crowd Size</label>
+              {{ form.crowd_size }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Venue & Location -->
+        <div class="cyber-card mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+            <span class="badge bg-primary rounded-circle" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;">3</span>
+            <h5 class="text-white fw-bold mb-0">Venue &amp; Logistics Location</h5>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Venue / Hall / Ground Name <span class="text-neon-pink">*</span></label>
+              {{ form.venue_name }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nearby Landmark / Chowk</label>
+              {{ form.landmark }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Full Street / Village Address <span class="text-neon-pink">*</span></label>
+              {{ form.address }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Taluka / City <span class="text-neon-pink">*</span></label>
+              {{ form.taluka_city }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">District</label>
+              {{ form.district }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Pincode</label>
+              {{ form.pincode }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Package & Addons -->
+        <div class="cyber-card mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+            <span class="badge bg-primary rounded-circle" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;">4</span>
+            <h5 class="text-white fw-bold mb-0">Sound Package &amp; Hardware Add-ons</h5>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Choose Base Sound Package <span class="text-neon-pink">*</span></label>
+            {{ form.package }}
+          </div>
+
+          <label class="form-label text-white mb-2">Select Optional Stage &amp; Audio Add-ons:</label>
+          <div class="row g-2 mb-3">
+            {% for addon, price in addon_pricing.items %}
+            <div class="col-md-6">
+              <div class="form-check p-2 rounded-2" style="background: rgba(147, 51, 234, 0.08); border: 1px solid rgba(147, 51, 234, 0.2);">
+                <input class="form-check-input addon-book-checkbox ms-1" type="checkbox" value="{{ addon }}" data-price="{{ price }}" id="b_addon_{{ forloop.counter }}">
+                <label class="form-check-label text-light small ms-2" for="b_addon_{{ forloop.counter }}">
+                  {{ addon }} <span class="text-neon-cyan ms-1">+₹{{ price|floatformat:0 }}</span>
+                </label>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {{ form.selected_addons }}
+
+          <div class="mt-3">
+            <label class="form-label">Special Acoustic Requirements or Custom Remarks</label>
+            {{ form.special_requirements }}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Live Booking Price & Checkout Summary -->
+      <div class="col-lg-4">
+        <div class="sticky-top" style="top: 100px;">
+          <div class="cyber-card p-4" style="border-color: rgba(168, 85, 247, 0.6); box-shadow: 0 0 35px rgba(147, 51, 234, 0.35);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h5 class="text-white fw-bold mb-0">Booking Summary</h5>
+              <span class="badge bg-warning text-dark fw-bold">Step 1 of 2</span>
+            </div>
+
+            <div class="p-3 rounded-3 mb-3" style="background: rgba(13, 2, 33, 0.85); border: 1px solid rgba(147, 51, 234, 0.3);">
+              <div class="text-muted small">Selected Package:</div>
+              <h5 class="text-white fw-bold mb-1" id="sumPkgName">Select Package</h5>
+              <div class="text-neon-cyan small" id="sumPkgPower">--</div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small text-light mb-1">
+                <span>Base Sound Package:</span>
+                <span class="fw-bold" id="sumBasePrice">₹0</span>
+              </div>
+              <div class="d-flex justify-content-between small text-light mb-1">
+                <span>Selected Add-ons:</span>
+                <span class="text-neon-cyan fw-bold" id="sumAddonsPrice">₹0</span>
+              </div>
+              <div class="d-flex justify-content-between small text-light mb-2 pb-2 border-bottom border-secondary border-opacity-50">
+                <span>Sound Master Crew:</span>
+                <span class="text-success fw-bold">Included</span>
+              </div>
+              
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <span class="text-white fw-bold">Total Estimated:</span>
+                <span class="fs-4 fw-black text-gradient brand-title" id="sumTotalAmount">₹0</span>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-baseline p-2 rounded-2 mb-2" style="background: rgba(217, 70, 239, 0.15); border: 1px solid rgba(217, 70, 239, 0.3);">
+                <span class="small text-white fw-bold">Advance Required:</span>
+                <span class="fs-5 fw-bold text-neon-pink" id="sumAdvanceRequired">₹0</span>
+              </div>
+
+              <div class="d-flex justify-content-between small text-muted">
+                <span>Balance Due at Venue:</span>
+                <span class="fw-bold" id="sumBalanceDue">₹0</span>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-neon-primary w-100 justify-content-center py-3 fs-6">
+              <i class="bi bi-qr-code-scan fs-5"></i> Proceed to Real-Time UPI Payment
+            </button>
+
+            <div class="mt-3 text-center">
+              <small class="text-muted" style="font-size: 0.75rem;">
+                <i class="bi bi-lock-fill text-success"></i> 256-Bit SSL Encrypted &bull; Direct confirmation from Harshal Mane
+              </small>
+            </div>
+          </div>
+
+          <!-- Help Callout -->
+          <div class="cyber-card p-3 mt-3 d-flex align-items-center gap-3">
+            <div class="brand-icon-box" style="width: 40px; height: 40px; flex-shrink: 0;">
+              <i class="bi bi-telephone-fill fs-5"></i>
+            </div>
+            <div>
+              <div class="small text-muted">Need custom advice?</div>
+              <a href="tel:{{ SOUND_INFO.primary_phone }}" class="text-white fw-bold text-decoration-none small">
+                Call {{ SOUND_INFO.primary_phone }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>
+
+{% block extra_js %}
+<script>
+  // Package Data Dictionary
+  const packageDict = {
+    {% for pkg in packages %}
+      "{{ pkg.id }}": {
+        name: "{{ pkg.name|escapejs }}",
+        power: "{{ pkg.power_rating|escapejs }}",
+        price: {{ pkg.base_price }},
+        advance: {{ pkg.advance_amount }}
+      },
+    {% endfor %}
+  };
+
+  const packageSelect = document.getElementById('id_package_select');
+  const addonCheckboxes = document.querySelectorAll('.addon-book-checkbox');
+  const hiddenAddonsInput = document.getElementById('id_selected_addons');
+
+  // Pre-check addons from URL query param if present
+  const urlParams = new URLSearchParams(window.location.search);
+  const addonsParam = urlParams.get('addons');
+  if (addonsParam) {
+    const list = addonsParam.split(',');
+    addonCheckboxes.forEach(cb => {
+      if (list.includes(cb.value)) cb.checked = true;
+    });
+  }
+
+  function recalculateBookingSummary() {
+    const selectedPkgId = packageSelect.value;
+    const pkgData = packageDict[selectedPkgId] || { name: 'Simple Package', power: '3,500W', price: 15000, advance: 2500 };
+
+    let addonsTotal = 0;
+    const selectedAddonList = [];
+    addonCheckboxes.forEach(cb => {
+      if (cb.checked) {
+        addonsTotal += parseFloat(cb.getAttribute('data-price')) || 0;
+        selectedAddonList.push(cb.value);
+      }
+    });
+
+    if (hiddenAddonsInput) {
+      hiddenAddonsInput.value = selectedAddonList.join(', ');
+    }
+
+    const basePrice = pkgData.price;
+    const total = basePrice + addonsTotal;
+    const advance = pkgData.advance;
+    const balance = Math.max(0, total - advance);
+
+    document.getElementById('sumPkgName').textContent = pkgData.name;
+    document.getElementById('sumPkgPower').textContent = pkgData.power;
+    document.getElementById('sumBasePrice').textContent = '₹' + basePrice.toLocaleString('en-IN');
+    document.getElementById('sumAddonsPrice').textContent = '₹' + addonsTotal.toLocaleString('en-IN');
+    document.getElementById('sumTotalAmount').textContent = '₹' + total.toLocaleString('en-IN');
+    document.getElementById('sumAdvanceRequired').textContent = '₹' + advance.toLocaleString('en-IN');
+    document.getElementById('sumBalanceDue').textContent = '₹' + balance.toLocaleString('en-IN');
+  }
+
+  packageSelect.addEventListener('change', recalculateBookingSummary);
+  addonCheckboxes.forEach(cb => cb.addEventListener('change', recalculateBookingSummary));
+
+  // Initialize summary on page load
+  recalculateBookingSummary();
+</script>
+{% endblock %}
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Client Reviews & Feedback | Chintamani Sound Satara{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <div class="contact-pill-header">
+      <i class="bi bi-star-fill text-warning"></i> Client Experiences &bull; Verified Reviews
+    </div>
+    <h1 class="brand-title display-4 fw-bold text-white mb-2">
+      Client Feedback &amp; Reviews
+    </h1>
+    <p class="text-muted mx-auto" style="max-width: 720px; font-size: 1.05rem;">
+      Read genuine experiences from wedding organizers, Ganesh Utsav mandals, and festival committees who trusted Chintamani Sound for their milestone events.
+    </p>
+  </div>
+
+  <!-- Rating Metric Banner -->
+  <div class="cyber-card p-4 mb-5 text-center" style="background: rgba(22, 10, 42, 0.85); border-color: rgba(168, 85, 247, 0.4);">
+    <div class="row g-3 align-items-center justify-content-center">
+      <div class="col-md-3">
+        <div class="display-4 fw-black text-white brand-title">4.9<span class="fs-4 text-warning"> / 5.0</span></div>
+        <div class="text-warning fs-5">
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+        </div>
+        <div class="small text-muted mt-1">Based on 150+ Verified Events</div>
+      </div>
+      <div class="col-md-5 text-md-start">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="small text-light" style="width: 100px;">Dolby Bass:</span>
+          <div class="progress flex-grow-1" style="height: 8px; background: rgba(255,255,255,0.1);">
+            <div class="progress-bar bg-warning" style="width: 98%;"></div>
+          </div>
+          <span class="small text-warning fw-bold">98%</span>
+        </div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="small text-light" style="width: 100px;">Vocal Clarity:</span>
+          <div class="progress flex-grow-1" style="height: 8px; background: rgba(255,255,255,0.1);">
+            <div class="progress-bar bg-info" style="width: 96%;"></div>
+          </div>
+          <span class="small text-info fw-bold">96%</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="small text-light" style="width: 100px;">Punctuality:</span>
+          <div class="progress flex-grow-1" style="height: 8px; background: rgba(255,255,255,0.1);">
+            <div class="progress-bar bg-success" style="width: 100%;"></div>
+          </div>
+          <span class="small text-success fw-bold">100%</span>
+        </div>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <a href="#submitReviewForm" class="btn-neon-primary px-4 py-2">
+          <i class="bi bi-pencil-square me-1"></i> Write a Review
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews Grid -->
+  <div class="row g-4 mb-5">
+    {% for review in reviews %}
+    <div class="col-lg-6">
+      <div class="cyber-card h-100 d-flex flex-column justify-content-between p-4">
+        <div>
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <div class="text-warning">
+              {% for i in "12345"|make_list %}
+                <i class="bi bi-star-fill"></i>
+              {% endfor %}
+            </div>
+            <span class="badge bg-dark border border-secondary text-muted" style="font-size: 0.72rem;">
+              {{ review.created_at|date:"d M Y" }}
+            </span>
+          </div>
+
+          <p class="text-light mb-3" style="font-size: 0.95rem; line-height: 1.7; font-style: italic;">
+            "{{ review.comment }}"
+          </p>
+        </div>
+
+        <div class="pt-3 border-top border-secondary border-opacity-25 mt-2 d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="text-white fw-bold mb-0">{{ review.name }}</h6>
+            <div class="text-neon-violet small">{{ review.role_or_mandal }}</div>
+          </div>
+          <div class="text-end text-muted small">
+            <div><i class="bi bi-geo-alt me-1"></i> {{ review.location }}</div>
+            <div class="text-neon-cyan" style="font-size: 0.75rem;">{{ review.occasion }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Review Submission Form -->
+  <div class="cyber-card p-4 p-md-5 mx-auto" style="max-width: 800px;" id="submitReviewForm">
+    <div class="text-center mb-4">
+      <span class="contact-tag-badge mb-2">SHARE YOUR EXPERIENCE</span>
+      <h3 class="text-white fw-bold mb-1">Submit Your Event Feedback</h3>
+      <p class="text-muted small">Were you part of a Chintamani Sound event? Help other organizers make the right choice.</p>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Your Full Name <span class="text-neon-pink">*</span></label>
+          {{ form.name }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Role or Mandal Name</label>
+          {{ form.role_or_mandal }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">City / Village Location</label>
+          {{ form.location }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Event / Occasion Name</label>
+          {{ form.occasion }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Rating <span class="text-neon-pink">*</span></label>
+          {{ form.rating }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Your Review &amp; Audio Experience <span class="text-neon-pink">*</span></label>
+          {{ form.comment }}
+        </div>
+        <div class="col-12 mt-4 text-center">
+          <button type="submit" class="btn-neon-primary px-5 py-3 fs-6">
+            <i class="bi bi-send-fill me-1"></i> Submit Feedback
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

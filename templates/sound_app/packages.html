@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sound Packages (Simple, Silver, Gold) | Chintamani Sound Satara{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <span class="contact-tag-badge mb-2">OFFICIAL SOUND TIERS</span>
+    <h1 class="brand-title display-4 fw-bold text-white mb-2">
+      Sound Packages &amp; Pricing
+    </h1>
+    <p class="text-muted mx-auto" style="max-width: 720px; font-size: 1.05rem;">
+      Engineered for clarity, durability, and raw Dolby sub-bass impact. Select your tier below to begin instant online booking.
+    </p>
+  </div>
+
+  <!-- 3 Packages Cards -->
+  <div class="row g-4 justify-content-center mb-5">
+    {% for pkg in packages %}
+    <div class="col-lg-4 col-md-6">
+      <div class="package-card {% if pkg.slug == 'silver' %}featured{% endif %}">
+        {% if pkg.badge %}
+          <span class="package-badge">{{ pkg.badge }}</span>
+        {% endif %}
+
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="brand-icon-box" style="width: 52px; height: 52px;">
+            <i class="bi {{ pkg.icon }} fs-4"></i>
+          </div>
+          <div>
+            <h3 class="text-white fw-bold mb-0" style="font-size: 1.35rem;">{{ pkg.name }}</h3>
+            <span class="text-neon-cyan small fw-bold">{{ pkg.power_rating }}</span>
+          </div>
+        </div>
+
+        <p class="text-muted small mb-3" style="min-height: 48px; line-height: 1.5;">
+          {{ pkg.tagline }}
+        </p>
+
+        <div class="price-box">
+          <div class="d-flex align-items-baseline gap-1">
+            <span class="text-muted fs-6">₹</span>
+            <span class="display-5 fw-black text-white brand-title">{{ pkg.base_price|floatformat:0 }}</span>
+            <span class="text-muted small">/ event</span>
+          </div>
+          <div class="text-neon-violet small mt-1">
+            <i class="bi bi-shield-check me-1"></i> Lock with only ₹{{ pkg.advance_amount|floatformat:0 }} Advance
+          </div>
+        </div>
+
+        <div class="small text-muted mb-2 fw-semibold text-uppercase" style="letter-spacing: 0.05em;">Included Specifications:</div>
+        <ul class="feature-list">
+          {% for f in pkg.get_feature_list %}
+            <li><i class="bi bi-check-circle-fill"></i> <span>{{ f }}</span></li>
+          {% endfor %}
+        </ul>
+
+        <div class="mt-auto pt-3">
+          <a href="{% url 'booking' %}?package={{ pkg.slug }}" class="btn-neon-primary w-100 justify-content-center py-2 fs-6">
+            <i class="bi bi-calendar2-check-fill"></i> Book {{ pkg.name }}
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Interactive Add-On Customizer & Pricing Calculator -->
+  <div class="cyber-card p-4 p-md-5 my-5">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <span class="contact-tag-badge mb-2">CUSTOM RIG ESTIMATOR</span>
+        <h3 class="text-white fw-bold mb-3">Customize Your Sound &amp; Lighting Setup</h3>
+        <p class="text-muted small mb-4">
+          Need extra Sharpy lights, heavy truss bars, dense fog machines, or a silent diesel generator?
+          Select your required add-ons below to see instant estimated pricing.
+        </p>
+
+        <!-- Base Package Select -->
+        <div class="mb-4">
+          <label class="form-label text-white">Select Base Package:</label>
+          <select id="calcPackageSelect" class="form-select w-75">
+            {% for pkg in packages %}
+              <option value="{{ pkg.slug }}" data-price="{{ pkg.base_price }}" data-advance="{{ pkg.advance_amount }}" {% if pkg.slug == 'silver' %}selected{% endif %}>
+                {{ pkg.name }} ({{ pkg.power_rating }}) - ₹{{ pkg.base_price|floatformat:0 }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Addons Checkboxes -->
+        <label class="form-label text-white mb-2">Select Optional Add-ons &amp; Hardware:</label>
+        <div class="row g-2">
+          {% for addon, price in addon_pricing.items %}
+          <div class="col-md-6">
+            <div class="form-check p-2 rounded-2" style="background: rgba(147, 51, 234, 0.08); border: 1px solid rgba(147, 51, 234, 0.2);">
+              <input class="form-check-input addon-calc-checkbox ms-1" type="checkbox" value="{{ addon }}" data-price="{{ price }}" id="addon_{{ forloop.counter }}">
+              <label class="form-check-label text-light small ms-2" for="addon_{{ forloop.counter }}">
+                {{ addon }} <strong class="text-neon-cyan ms-1">+₹{{ price|floatformat:0 }}</strong>
+              </label>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Live Calculation Box -->
+      <div class="col-lg-5">
+        <div class="p-4 rounded-4" style="background: rgba(13, 2, 33, 0.95); border: 1px solid rgba(168, 85, 247, 0.5); box-shadow: 0 0 30px rgba(147, 51, 234, 0.3);">
+          <div class="small text-muted text-uppercase fw-bold mb-1">Live Estimate Breakdown</div>
+          <h4 class="text-white fw-bold mb-3" id="calcPackageName">Silver Package Rig</h4>
+
+          <div class="d-flex justify-content-between small text-light mb-2">
+            <span>Base Sound Package:</span>
+            <span class="fw-bold" id="calcBasePrice">₹35,000</span>
+          </div>
+
+          <div class="d-flex justify-content-between small text-light mb-2">
+            <span>Hardware &amp; Lighting Add-ons:</span>
+            <span class="text-neon-cyan fw-bold" id="calcAddonsTotal">₹0</span>
+          </div>
+
+          <div class="d-flex justify-content-between small text-light mb-3 pb-3 border-bottom border-secondary border-opacity-50">
+            <span>Sound Master Operators:</span>
+            <span class="text-success fw-bold">Included Free</span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-baseline mb-2">
+            <span class="fs-6 text-white fw-bold">Estimated Total:</span>
+            <span class="display-6 fw-black text-gradient brand-title" id="calcGrandTotal">₹35,000</span>
+          </div>
+
+          <div class="d-flex justify-content-between small text-neon-pink mb-4">
+            <span>Advance Required to Lock:</span>
+            <span class="fw-bold fs-6" id="calcAdvanceRequired">₹5,000</span>
+          </div>
+
+          <button type="button" id="btnBookCustomRig" class="btn-neon-primary w-100 justify-content-center py-3 fs-6">
+            <i class="bi bi-arrow-right-circle-fill"></i> Proceed to Book This Setup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQs -->
+  <div class="row g-4 mt-4">
+    <div class="col-md-6">
+      <div class="cyber-card">
+        <h5 class="text-white fw-bold mb-2"><i class="bi bi-question-circle text-neon-violet me-2"></i> How far does Chintamani Sound travel?</h5>
+        <p class="small text-muted mb-0">
+          We operate across the entire Satara district (Koregaon, Satara, Karad, Phaltan, Wai, Khatav) as well as Pune, Kolhapur, Sangli, and Solapur for grand festivals and concerts.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="cyber-card">
+        <h5 class="text-white fw-bold mb-2"><i class="bi bi-question-circle text-neon-violet me-2"></i> When is the balance payment due?</h5>
+        <p class="small text-muted mb-0">
+          The booking is locked upon receipt of the advance payment (e.g. ₹2,500 - ₹10,000 via UPI). The remaining balance is payable on-site upon arrival and sound test verification.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% block extra_js %}
+<script>
+  function updateCalculator() {
+    const pkgSelect = document.getElementById('calcPackageSelect');
+    const selectedOption = pkgSelect.options[pkgSelect.selectedIndex];
+    const basePrice = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+    const advancePrice = parseFloat(selectedOption.getAttribute('data-advance')) || 0;
+    const pkgName = selectedOption.text.split(' - ')[0];
+
+    let addonsSum = 0;
+    const selectedAddonNames = [];
+    document.querySelectorAll('.addon-calc-checkbox:checked').forEach(cb => {
+      addonsSum += parseFloat(cb.getAttribute('data-price')) || 0;
+      selectedAddonNames.push(cb.value);
+    });
+
+    const grandTotal = basePrice + addonsSum;
+
+    document.getElementById('calcPackageName').textContent = pkgName;
+    document.getElementById('calcBasePrice').textContent = '₹' + basePrice.toLocaleString('en-IN');
+    document.getElementById('calcAddonsTotal').textContent = '₹' + addonsSum.toLocaleString('en-IN');
+    document.getElementById('calcGrandTotal').textContent = '₹' + grandTotal.toLocaleString('en-IN');
+    document.getElementById('calcAdvanceRequired').textContent = '₹' + advancePrice.toLocaleString('en-IN');
+
+    // Setup Proceed Button Link
+    const btnBook = document.getElementById('btnBookCustomRig');
+    btnBook.onclick = function() {
+      const url = "{% url 'booking' %}?package=" + encodeURIComponent(pkgSelect.value) + 
+                  "&addons=" + encodeURIComponent(selectedAddonNames.join(','));
+      window.location.href = url;
+    };
+  }
+
+  document.getElementById('calcPackageSelect').addEventListener('change', updateCalculator);
+  document.querySelectorAll('.addon-calc-checkbox').forEach(cb => {
+    cb.addEventListener('change', updateCalculator);
+  });
+  updateCalculator();
+</script>
+{% endblock %}
+
+{% endblock %}

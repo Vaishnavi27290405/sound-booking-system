@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Stage Rig & Line Array Gallery | Chintamani Sound Satara{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <div class="contact-pill-header">
+      <i class="bi bi-images"></i> Live Photographic Rig Showcase &bull; 100% Real Setups
+    </div>
+    <h1 class="brand-title display-4 fw-bold text-white mb-2">
+      Chintamani Sound Rig Gallery
+    </h1>
+    <p class="text-muted mx-auto" style="max-width: 720px; font-size: 1.05rem;">
+      Explore high-definition photographs of our Lloyd Lee line array setups, trailer mounted sound walls, 18-inch horn subwoofers, and festival processions across Satara and Maharashtra.
+    </p>
+  </div>
+
+  <!-- Filter Category Tabs -->
+  <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+    {% for cat_key, cat_name in categories %}
+      <a href="{% url 'gallery' %}?category={{ cat_key }}" class="btn-pill-dark {% if current_category == cat_key %}active text-white border-primary{% endif %}" style="{% if current_category == cat_key %}background: rgba(147, 51, 234, 0.35); border-color: rgba(168, 85, 247, 0.8);{% endif %}">
+        {{ cat_name }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <!-- Gallery Grid -->
+  <div class="row g-4" id="galleryContainer">
+    {% for item in items %}
+    <div class="col-lg-4 col-md-6 gallery-item-card">
+      <div class="gallery-card" onclick="openLightbox('{{ item.get_image_url }}', '{{ item.title|escapejs }}', '{{ item.specs|escapejs }}', '{{ item.description|escapejs }}')">
+        <img src="{{ item.get_image_url }}" alt="{{ item.title }}" loading="lazy">
+        <div class="gallery-overlay">
+          <span class="badge bg-primary text-white mb-2 align-self-start">{{ item.get_category_display }}</span>
+          <h5 class="text-white fw-bold mb-1">{{ item.title }}</h5>
+          <p class="small text-light mb-2 opacity-75">{{ item.specs }}</p>
+          <div class="d-flex align-items-center justify-content-between mt-auto">
+            <span class="text-neon-cyan small"><i class="bi bi-zoom-in me-1"></i> Tap to Enlarge</span>
+            <span class="badge bg-dark border border-secondary" style="font-size: 0.7rem;">Chintamani Sound</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+      <div class="text-muted">No images found in this category.</div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+<!-- Modal Lightbox -->
+<div class="modal fade" id="imageLightboxModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="background: rgba(13, 2, 33, 0.96); border: 1px solid rgba(168, 85, 247, 0.5); backdrop-filter: blur(20px);">
+      <div class="modal-header border-secondary border-opacity-25 py-2">
+        <h5 class="modal-title text-white fw-bold" id="lightboxTitle">Sound Rig</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center p-0">
+        <img id="lightboxImg" src="" alt="Sound Rig Showcase" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain; background: #000;">
+        <div class="p-3 text-start">
+          <div class="text-neon-cyan small fw-bold mb-1" id="lightboxSpecs"></div>
+          <p class="text-light small mb-0 opacity-75" id="lightboxDesc"></p>
+        </div>
+      </div>
+      <div class="modal-footer border-secondary border-opacity-25 py-2">
+        <a href="{% url 'booking' %}" class="btn-neon-primary btn-sm px-3">
+          <i class="bi bi-calendar2-check-fill me-1"></i> Book This Rig
+        </a>
+        <button type="button" class="btn btn-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% block extra_js %}
+<script>
+  let lightboxModal = null;
+  document.addEventListener('DOMContentLoaded', function() {
+    lightboxModal = new bootstrap.Modal(document.getElementById('imageLightboxModal'));
+  });
+
+  function openLightbox(imgUrl, title, specs, desc) {
+    document.getElementById('lightboxImg').src = imgUrl;
+    document.getElementById('lightboxTitle').textContent = title;
+    document.getElementById('lightboxSpecs').textContent = specs;
+    document.getElementById('lightboxDesc').textContent = desc;
+    if (lightboxModal) lightboxModal.show();
+  }
+</script>
+{% endblock %}
+
+{% endblock %}

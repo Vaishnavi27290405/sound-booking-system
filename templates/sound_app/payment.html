@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Real-Time UPI Payment | Booking {{ booking.booking_id }} | Chintamani Sound{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <div class="contact-pill-header">
+      <i class="bi bi-shield-check"></i> 256-Bit Secure UPI Payment Gateway &bull; Instant Rig Confirmation
+    </div>
+    <h1 class="brand-title display-5 fw-bold text-white mb-2">
+      Real-Time Advance Payment
+    </h1>
+    <p class="text-muted mx-auto" style="max-width: 680px;">
+      Scan the official PhonePe QR Code below or tap any UPI app (GPay, PhonePe, Paytm).
+      The actual advance amount of <strong class="text-neon-cyan fs-5">₹{{ actual_amount }}</strong> will be automatically transferred to lock your sound rig on <strong>{{ booking.event_date|date:"d-m-Y" }}</strong>.
+    </p>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+    
+    <!-- Left Column: Official PhonePe QR Scanner & Instant App Redirects -->
+    <div class="col-lg-5">
+      <div class="cyber-card text-center p-4" style="border-color: rgba(168, 85, 247, 0.6); box-shadow: 0 0 40px rgba(147, 51, 234, 0.35);">
+        
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <span class="badge bg-dark text-neon-cyan border border-info small">
+            <i class="bi bi-broadcast me-1"></i> Official State Bank of India
+          </span>
+          <span class="badge bg-success small">Verified Merchant</span>
+        </div>
+
+        <!-- Official PhonePe QR Code Image (User Uploaded) -->
+        <div class="position-relative mx-auto mb-3 p-2 rounded-4" style="background: #ffffff; width: 270px; box-shadow: 0 10px 35px rgba(0,0,0,0.6);">
+          <img src="{% static 'images/payment_qr.jpg' %}" alt="Chintamani Sound Official PhonePe QR Code" class="img-fluid rounded-3" style="width: 250px; height: auto; display: block; margin: 0 auto;">
+          <div class="text-center py-1 border-top mt-1" style="font-size: 0.72rem; color: #475569; font-weight: 600;">
+            <i class="bi bi-check-circle-fill text-success me-1"></i> Scan with any UPI App
+          </div>
+        </div>
+
+        <!-- Display Actual Amount for Payment -->
+        <div class="mb-3 p-3 rounded-3" style="background: rgba(13, 2, 33, 0.9); border: 1px solid rgba(147, 51, 234, 0.3);">
+          <div class="text-muted small text-uppercase fw-bold">Actual Amount for Payment Redirect:</div>
+          <div class="display-5 fw-black text-gradient brand-title my-1">₹{{ actual_amount }}</div>
+          <div class="small text-light">
+            Event Date: <strong class="text-warning">{{ booking.event_date|date:"d-m-Y" }}</strong> &bull; Ref: <strong class="text-neon-cyan font-monospace">{{ booking.booking_id }}</strong>
+          </div>
+        </div>
+
+        <!-- UPI ID Box with 1-Click Copy -->
+        <div class="p-2 px-3 rounded-pill d-flex align-items-center justify-content-between mb-4" style="background: rgba(147, 51, 234, 0.15); border: 1px solid rgba(168, 85, 247, 0.4);">
+          <div class="text-start">
+            <span class="small text-muted d-block" style="font-size: 0.7rem;">Official UPI ID:</span>
+            <span class="text-white small fw-bold font-monospace" id="upiIdText">{{ upi_id }}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-light rounded-pill py-1 px-3" onclick="copyUpiId()">
+            <i class="bi bi-clipboard me-1"></i> <span id="copyBtnText">Copy</span>
+          </button>
+        </div>
+
+        <!-- Direct Instant Mobile App Redirect Buttons with Actual Amount -->
+        <div class="mb-2">
+          <label class="form-label text-white small fw-bold mb-2">Tap to Pay via Installed App (Mobile Redirect):</label>
+          <div class="d-grid gap-2">
+            
+            <!-- PhonePe Redirect Button -->
+            <a href="{{ phonepe_intent_url }}" class="btn text-white py-2 px-3 rounded-pill fw-bold text-start d-flex align-items-center justify-content-between" style="background: #5f259f; border: 1px solid #7c3aed;" onclick="setPayMethod('PhonePe')">
+              <span><i class="bi bi-phone-fill me-2 fs-5"></i> Pay ₹{{ actual_amount }} on <strong>PhonePe</strong></span>
+              <i class="bi bi-arrow-right-circle-fill fs-5"></i>
+            </a>
+
+            <!-- Google Pay Redirect Button -->
+            <a href="{{ gpay_intent_url }}" class="btn text-white py-2 px-3 rounded-pill fw-bold text-start d-flex align-items-center justify-content-between" style="background: #1a73e8; border: 1px solid #4285F4;" onclick="setPayMethod('GooglePay')">
+              <span><i class="bi bi-google me-2 fs-5"></i> Pay ₹{{ actual_amount }} on <strong>Google Pay (GPay)</strong></span>
+              <i class="bi bi-arrow-right-circle-fill fs-5"></i>
+            </a>
+
+            <!-- Paytm Redirect Button -->
+            <a href="{{ paytm_intent_url }}" class="btn text-white py-2 px-3 rounded-pill fw-bold text-start d-flex align-items-center justify-content-between" style="background: #002970; border: 1px solid #00b9f5;" onclick="setPayMethod('Paytm')">
+              <span><i class="bi bi-wallet2 me-2 fs-5"></i> Pay ₹{{ actual_amount }} on <strong>Paytm</strong></span>
+              <i class="bi bi-arrow-right-circle-fill fs-5"></i>
+            </a>
+
+            <!-- Universal UPI Intent -->
+            <a href="{{ upi_intent_url }}" class="btn btn-outline-light py-2 px-3 rounded-pill fw-bold text-start d-flex align-items-center justify-content-between" style="border-color: rgba(255,255,255,0.4);" onclick="setPayMethod('BHIM_UPI')">
+              <span><i class="bi bi-qr-code-scan me-2 fs-5"></i> Pay ₹{{ actual_amount }} via <strong>Any Other UPI App</strong></span>
+              <i class="bi bi-arrow-right-circle-fill fs-5"></i>
+            </a>
+
+          </div>
+        </div>
+
+        <small class="text-muted d-block mt-3" style="font-size: 0.75rem;">
+          State Bank of India &bull; Account: <strong>Harshal Mane (Chintamani Sound)</strong>
+        </small>
+      </div>
+    </div>
+
+    <!-- Right Column: Booking Particulars & UTR Confirmation Form -->
+    <div class="col-lg-6">
+      
+      <!-- Event Summary Pill Box -->
+      <div class="cyber-card p-4 mb-4">
+        <h5 class="text-white fw-bold mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+          Booking Particulars
+        </h5>
+
+        <div class="row g-2 small">
+          <div class="col-6 text-muted">Booking Reference:</div>
+          <div class="col-6 text-white text-end fw-bold font-monospace">{{ booking.booking_id }}</div>
+
+          <div class="col-6 text-muted">Organizer / Client:</div>
+          <div class="col-6 text-white text-end">{{ booking.full_name }}</div>
+
+          <div class="col-6 text-muted">Mobile Number:</div>
+          <div class="col-6 text-white text-end">{{ booking.phone }}</div>
+
+          <div class="col-6 text-muted">Occasion:</div>
+          <div class="col-6 text-neon-violet text-end fw-bold">{{ booking.get_occasion_display }}</div>
+
+          <div class="col-6 text-muted">Selected Event Date:</div>
+          <div class="col-6 text-warning text-end fw-bold fs-6">{{ booking.event_date|date:"d-m-Y" }}</div>
+
+          <div class="col-6 text-muted">Venue &amp; Location:</div>
+          <div class="col-6 text-white text-end">{{ booking.venue_name }}, {{ booking.taluka_city }}</div>
+
+          <div class="col-6 text-muted">Sound Package:</div>
+          <div class="col-6 text-neon-cyan text-end fw-bold">{{ booking.package.name }} ({{ booking.package.power_rating }})</div>
+
+          {% if booking.selected_addons %}
+          <div class="col-6 text-muted">Add-ons:</div>
+          <div class="col-6 text-light text-end">{{ booking.selected_addons }}</div>
+          {% endif %}
+
+          <div class="col-12 my-2 border-top border-secondary border-opacity-50"></div>
+
+          <div class="col-6 text-white fs-6 fw-bold">Total Package Cost:</div>
+          <div class="col-6 text-white text-end fs-6 fw-bold">₹{{ booking.total_amount|floatformat:0 }}</div>
+
+          <div class="col-6 text-neon-pink fw-bold">Actual Advance to Pay Now:</div>
+          <div class="col-6 text-neon-pink text-end fw-bold fs-5">₹{{ actual_amount }}</div>
+
+          <div class="col-6 text-muted">Remaining Balance at Venue:</div>
+          <div class="col-6 text-muted text-end">₹{{ booking.balance_due|floatformat:0 }}</div>
+        </div>
+      </div>
+
+      <!-- Payment Confirmation & UTR Form -->
+      <div class="cyber-card p-4">
+        <h5 class="text-white fw-bold mb-2">
+          Step 2: Submit UTR / Reference Number
+        </h5>
+        <p class="text-muted small mb-3">
+          After your payment of <strong>₹{{ actual_amount }}</strong> succeeds on PhonePe, GPay, or Paytm, enter the 12-digit UTR number below to receive instant confirmation.
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          
+          <div class="mb-3">
+            <label class="form-label">12-Digit UPI Transaction UTR / Ref No. <span class="text-neon-pink">*</span></label>
+            {{ form.transaction_utr }}
+            <small class="text-muted" style="font-size: 0.75rem;">
+              Found in your PhonePe / GPay / Paytm payment successful screen.
+            </small>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Payment App Used</label>
+            <select name="payment_method" id="paymentMethodSelect" class="form-select">
+              <option value="PhonePe">PhonePe (Recommended)</option>
+              <option value="GooglePay">Google Pay (GPay)</option>
+              <option value="Paytm">Paytm</option>
+              <option value="BHIM_UPI">BHIM / Other UPI App</option>
+              <option value="NetBanking">NetBanking / Direct Transfer</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Payment Screenshot (Optional)</label>
+            {{ form.payment_screenshot }}
+          </div>
+
+          <button type="submit" class="btn-neon-primary w-100 justify-content-center py-3 fs-6">
+            <i class="bi bi-patch-check-fill fs-5"></i> Complete Booking for {{ booking.event_date|date:"d-m-Y" }}
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% block extra_js %}
+<script>
+  function copyUpiId() {
+    const upiText = document.getElementById('upiIdText').innerText;
+    navigator.clipboard.writeText(upiText).then(() => {
+      const btnText = document.getElementById('copyBtnText');
+      btnText.innerText = 'Copied!';
+      setTimeout(() => { btnText.innerText = 'Copy'; }, 2500);
+    });
+  }
+
+  function setPayMethod(val) {
+    const sel = document.getElementById('paymentMethodSelect');
+    if (sel) {
+      sel.value = val;
+    }
+  }
+</script>
+{% endblock %}
+
+{% endblock %}

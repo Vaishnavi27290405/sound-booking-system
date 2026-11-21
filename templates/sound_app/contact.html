@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Chintamani Sound | Lhasurne, Koregaon - Satara{% endblock %}
+
+{% block content %}
+<div class="contact-section-container">
+  <div class="container">
+    
+    <!-- Top Pill & Title -->
+    <div class="text-center mb-4">
+      <div class="contact-pill-header">
+        <i class="bi bi-broadcast"></i> Direct Audio Hotline, Instagram &amp; Production Yard
+      </div>
+      <h1 class="brand-title fw-black text-center mb-2" style="font-size: 2.8rem; font-weight: 900; letter-spacing: -0.01em;">
+        CONTACT CHINTAMANI SOUND
+      </h1>
+      <p class="text-muted text-center mx-auto mb-4" style="max-width: 740px; font-size: 0.95rem; line-height: 1.6;">
+        Connect directly with our master sound engineers in Lhasurne, Koregaon (Satara). Explore live event video
+        reels on Instagram, reserve your date, or visit our sound rig yard.
+      </p>
+    </div>
+
+    <!-- 4 Channel Cards Grid -->
+    <div class="contact-top-grid">
+      
+      <!-- Card 1: Instagram -->
+      <div class="contact-channel-card">
+        <div>
+          <div class="contact-card-icon-header">
+            <div class="contact-icon-square icon-insta">
+              <i class="bi bi-instagram"></i>
+            </div>
+            <span class="contact-tag-badge">OFFICIAL IG</span>
+          </div>
+          <div class="small text-muted mb-1">{{ SOUND_INFO.instagram_handle }}</div>
+          <h5>Instagram Reels &amp; Live</h5>
+          <p>Watch daily stage setups, tractor trailers &amp; festival sound checks.</p>
+        </div>
+        <a href="{{ SOUND_INFO.instagram_url }}" target="_blank" class="contact-card-link">
+          Follow on Instagram <i class="bi bi-box-arrow-up-right small"></i>
+        </a>
+      </div>
+
+      <!-- Card 2: Hotline -->
+      <div class="contact-channel-card">
+        <div>
+          <div class="contact-card-icon-header">
+            <div class="contact-icon-square icon-phone">
+              <i class="bi bi-telephone-fill"></i>
+            </div>
+            <span class="contact-tag-badge badge-green">24/7 ACTIVE</span>
+          </div>
+          <div class="small text-muted mb-1">Lead Engineer Direct</div>
+          <h5>{{ SOUND_INFO.primary_phone }}</h5>
+          <p>Instant booking confirmation &amp; stage hardware technical consultation.</p>
+        </div>
+        <a href="tel:{{ SOUND_INFO.primary_phone }}" class="contact-card-link">
+          Call Hotline Now <i class="bi bi-box-arrow-up-right small"></i>
+        </a>
+      </div>
+
+      <!-- Card 3: WhatsApp (Green Highlight) -->
+      <div class="contact-channel-card highlight-green">
+        <div>
+          <div class="contact-card-icon-header">
+            <div class="contact-icon-square icon-wa">
+              <i class="bi bi-whatsapp"></i>
+            </div>
+            <span class="contact-tag-badge badge-green">INSTANT REPLY</span>
+          </div>
+          <div class="small text-muted mb-1">WhatsApp Fast Chat</div>
+          <h5>Chat with Sound Chief</h5>
+          <p>Receive instant rate cards, setup photos, and customized event quotes.</p>
+        </div>
+        <a href="https://wa.me/919175136546?text=Namaskar%20Harshal%20Bhai,%20I%20want%20to%20inquire%20about%20Chintamani%20Sound%20booking" target="_blank" class="contact-card-link text-success">
+          Open WhatsApp <i class="bi bi-box-arrow-up-right small"></i>
+        </a>
+      </div>
+
+      <!-- Card 4: Corporate / RFP -->
+      <div class="contact-channel-card">
+        <div>
+          <div class="contact-card-icon-header">
+            <div class="contact-icon-square icon-mail">
+              <i class="bi bi-envelope-paper-fill"></i>
+            </div>
+            <span class="contact-tag-badge">OFFICIAL RFP</span>
+          </div>
+          <div class="small text-muted mb-1">Corporate &amp; Mandap Contracts</div>
+          <h5 style="font-size: 0.95rem; word-break: break-all;">{{ SOUND_INFO.email }}</h5>
+          <p>Tax invoices, GST billing documentation, and corporate proposals.</p>
+        </div>
+        <a href="mailto:{{ SOUND_INFO.email }}" class="contact-card-link">
+          Send Formal Email <i class="bi bi-box-arrow-up-right small"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Bottom Dual Grid: Base Location & Event Inquiry Form -->
+    <div class="contact-bottom-grid">
+      
+      <!-- Left Column: Real-Time Base Location -->
+      <div class="location-card-box">
+        <div class="location-card-header">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <i class="bi bi-geo-alt-fill text-neon-violet fs-5"></i>
+              <h5 class="mb-0 text-white fw-bold">Real-Time Base Location</h5>
+            </div>
+            <div class="small text-muted">{{ SOUND_INFO.region }}</div>
+          </div>
+          <a href="https://maps.google.com/?q=Lhasurne+Koregaon+Satara" target="_blank" class="btn-get-directions">
+            <i class="bi bi-compass"></i> Get Live Directions
+          </a>
+        </div>
+
+        <div class="rig-yard-info-box">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <span class="fw-bold text-white small">Chintamani Sound &amp; LLOYD LEE Audio Rig Yard</span>
+            <span class="badge bg-secondary" style="font-size: 0.65rem;">HQ &amp; Yard</span>
+          </div>
+          <p class="small text-muted mb-2">
+            At Post Lhasurne, Taluka Koregaon, District Satara, Maharashtra 415501, India.
+          </p>
+          <div class="d-flex align-items-center justify-content-between small">
+            <span class="font-monospace text-muted" style="font-size: 0.78rem;">Coordinates: {{ SOUND_INFO.coordinates }}</span>
+            <span class="text-success fw-bold" style="font-size: 0.75rem;"><i class="bi bi-check-circle-fill me-1"></i> Rig Dispatch Active</span>
+          </div>
+        </div>
+
+        <!-- Interactive Google Map Frame -->
+        <div class="position-relative rounded-3 overflow-hidden border border-secondary mb-3" style="height: 240px; background: #130328;">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15214.372138927878!2d74.1678!3d17.7011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2385a4a58eb6d%3A0x6735e236dc99b8be!2sLhasurne%2C%20Maharashtra%20415501!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+            width="100%" 
+            height="100%" 
+            style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(1.1);" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+          
+          <div class="position-absolute top-0 start-0 m-2 p-2 rounded-2" style="background: rgba(13, 2, 33, 0.85); backdrop-filter: blur(8px); border: 1px solid rgba(147, 51, 234, 0.4); font-size: 0.75rem;">
+            <div class="text-success fw-bold mb-1"><i class="bi bi-dot fs-5 align-middle text-success"></i> Live GPS Pin: Lhasurne, Koregaon (Satara)</div>
+            <a href="https://maps.google.com/?q=Lhasurne+Koregaon+Satara" target="_blank" class="btn btn-primary btn-sm py-0 px-2" style="font-size: 0.7rem;">
+              <i class="bi bi-box-arrow-up-right me-1"></i> Open in Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between small text-muted mb-3">
+          <span><i class="bi bi-clock me-1"></i> Trailer Loading &amp; Logistics: Mon-Sun 24/7</span>
+          <a href="https://maps.google.com/?q=Lhasurne+Koregaon+Satara" target="_blank" class="text-decoration-underline text-muted">
+            Open in Google Maps App &rarr;
+          </a>
+        </div>
+
+        <div class="p-2 rounded-3 d-flex align-items-center justify-content-between" style="background: rgba(147, 51, 234, 0.1); border: 1px solid rgba(147, 51, 234, 0.25);">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-instagram text-neon-pink fs-5"></i>
+            <div style="font-size: 0.8rem;">
+              <div class="text-white fw-bold">Follow @chintamani_soundsatara</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Tag us in your event videos &amp; reels</div>
+            </div>
+          </div>
+          <a href="{{ SOUND_INFO.instagram_url }}" target="_blank" class="btn btn-sm text-white px-3" style="background: linear-gradient(135deg, #d946ef, #a855f7); font-size: 0.75rem; border-radius: 50px;">
+            View Profile
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Send Event Inquiry Form -->
+      <div class="inquiry-form-card">
+        <div class="d-flex align-items-center justify-content-between mb-1">
+          <h4 class="text-white fw-bold mb-0">Send Event Inquiry</h4>
+          <span class="badge" style="background: rgba(147, 51, 234, 0.25); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4);">
+            Satara Desk
+          </span>
+        </div>
+        <p class="text-muted small mb-4">
+          Our audio engineers in Lhasurne, Koregaon will call you back within 15 minutes.
+        </p>
+
+        <form method="post" action="{% url 'contact' %}">
+          {% csrf_token %}
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Your Full Name <span class="text-neon-pink">*</span></label>
+              {{ form.full_name }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Contact Phone <span class="text-neon-pink">*</span></label>
+              {{ form.contact_phone }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email Address <span class="text-neon-pink">*</span></label>
+              {{ form.email_address }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Tentative Event Date <span class="text-neon-pink">*</span></label>
+              {{ form.tentative_date }}
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">City / Venue Location <span class="text-neon-pink">*</span></label>
+              {{ form.city_venue }}
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Event Audio Requirements <span class="text-neon-pink">*</span></label>
+              {{ form.audio_requirements }}
+            </div>
+
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn-submit-inquiry">
+                <i class="bi bi-send-fill"></i> Submit Inquiry for Immediate Audio Callback
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

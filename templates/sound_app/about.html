@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | Chintamani Sound (LLOYD LEE Series) | Harshal Mane{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <!-- Breadcrumb & Header -->
+  <div class="text-center mb-5">
+    <span class="contact-tag-badge mb-2">ACOUSTIC MASTERY &bull; LHASURNE, KOREGAON</span>
+    <h1 class="brand-title display-4 fw-bold text-white mb-2">
+      About Chintamani Sound
+    </h1>
+    <div class="fs-4 text-neon-violet mb-3 fw-bold">
+      The Acoustic Benchmark of Western Maharashtra &bull; Pure Dolby Power
+    </div>
+    <p class="text-muted mx-auto" style="max-width: 780px; font-size: 1.05rem; line-height: 1.7;">
+      Founded and spearheaded by <strong>Harshal Mane</strong> in Lhasurne, Taluka Koregaon (Satara), Chintamani Sound
+      has evolved into one of Western Maharashtra's premier live Dolby sound systems and festival road-show engineering brands.
+    </p>
+  </div>
+
+  <!-- Founder & Mission Card -->
+  <div class="row g-4 align-items-center mb-5 pb-4 border-bottom border-secondary border-opacity-25">
+    <div class="col-lg-5">
+      <div class="position-relative rounded-4 overflow-hidden border border-secondary shadow" style="aspect-ratio: 4/3;">
+        <img src="{% static 'images/gallery/trailer_banner_lloydlee.jpg' %}" alt="Chintamani Sound Rig" class="w-100 h-100 object-fit-cover">
+        <div class="position-absolute bottom-0 start-0 end-0 p-3" style="background: linear-gradient(to top, rgba(8,1,20,0.95), transparent);">
+          <h5 class="text-white fw-bold mb-0">Harshal Mane &bull; Owner &amp; Chief Sound Engineer</h5>
+          <div class="small text-neon-cyan">Chintamani Sound &bull; Lhasurne, Koregaon (Satara)</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <h3 class="text-white fw-bold mb-3">Pure Dolby Power Without Acoustic Distortion</h3>
+      <p class="text-light opacity-75" style="line-height: 1.75;">
+        Across Maharashtra, sound is the heartbeat of cultural celebrations. Whether it is a grand royal wedding procession, the thundering resonance of Ganesh Visarjan, the majestic rally of Shiv Jayanti, or annual village festivities, organizers demand an acoustic presence that energizes thousands while preserving crystal-clear vocal fidelity over kilometers.
+      </p>
+      <p class="text-light opacity-75" style="line-height: 1.75;">
+        Recognizing this need, Harshal Mane invested in world-class <strong>LLOYD LEE Company Pro Sound</strong> acoustic infrastructure. Unlike common DJ setups that generate harsh distortion and screeching feedback at high volume, Chintamani Sound utilizes horn-loaded sub-bass cabinets, precision line-array waveguides, and multi-channel digital processors to deliver clean, bone-rattling bass with unmatched high-frequency clarity.
+      </p>
+      <div class="row g-3 mt-2">
+        <div class="col-sm-6">
+          <div class="p-3 rounded-3" style="background: rgba(147, 51, 234, 0.1); border: 1px solid rgba(147, 51, 234, 0.3);">
+            <div class="text-neon-pink fw-bold mb-1"><i class="bi bi-clock-history me-1"></i> 100% On-Time Setup</div>
+            <div class="small text-muted">Rig arrives 3 hours prior to event for thorough sound checks and tuning.</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="p-3 rounded-3" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3);">
+            <div class="text-neon-cyan fw-bold mb-1"><i class="bi bi-shield-check me-1"></i> Safe High-Voltage Rigging</div>
+            <div class="small text-muted">Heavy-duty ratchet strapping &amp; industrial Nitro speakON cables.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Technical Hardware Deep-Dive -->
+  <div class="mb-5">
+    <div class="text-center mb-5">
+      <span class="contact-tag-badge mb-2">ACOUSTIC SPECIFICATIONS</span>
+      <h2 class="brand-title display-6 fw-bold text-white mb-2">
+        Our Hardware &amp; Engineering Arsenal
+      </h2>
+      <p class="text-muted small">Every speaker cabinet and amplifier rack is calibrated for maximum decibel fidelity.</p>
+    </div>
+
+    <div class="row g-4">
+      
+      <!-- Tech 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="cyber-card h-100">
+          <div class="brand-icon-box mb-3" style="width: 52px; height: 52px;">
+            <i class="bi bi-soundwave fs-3 text-neon-violet"></i>
+          </div>
+          <h4 class="text-white fw-bold mb-2">LLOYD LEE Line Arrays</h4>
+          <p class="small text-muted mb-3" style="line-height: 1.6;">
+            Curved waveguide arrays with dual 10-inch neodymium drivers and titanium compression high-frequency horns. Designed for 120° horizontal dispersion, ensuring vocal clarity carries over 600+ meters through open procession routes.
+          </p>
+          <div class="badge bg-dark text-neon-cyan border border-info small">120° Wide Acoustic Dispersion</div>
+        </div>
+      </div>
+
+      <!-- Tech 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="cyber-card h-100">
+          <div class="brand-icon-box mb-3" style="width: 52px; height: 52px;">
+            <i class="bi bi-box-fill fs-3 text-neon-pink"></i>
+          </div>
+          <h4 class="text-white fw-bold mb-2">18" Horn Subwoofers</h4>
+          <p class="small text-muted mb-3" style="line-height: 1.6;">
+            Heavy horn-loaded bass enclosures loaded with high-excursion 18-inch transducers. Tuned for intense 35Hz to 75Hz sub-frequencies that create the signature chest-slamming Dolby bass punch celebrated by youth and mandals.
+          </p>
+          <div class="badge bg-dark text-neon-pink border border-danger small">35Hz Deep Frequency Response</div>
+        </div>
+      </div>
+
+      <!-- Tech 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="cyber-card h-100">
+          <div class="brand-icon-box mb-3" style="width: 52px; height: 52px;">
+            <i class="bi bi-sliders2-vertical fs-3 text-warning"></i>
+          </div>
+          <h4 class="text-white fw-bold mb-2">Digital Audio Consoles</h4>
+          <p class="small text-muted mb-3" style="line-height: 1.6;">
+            Multi-channel digital stage mixers featuring 31-band graphic equalizers, real-time feedback suppressors, dynamic peak limiters, and dedicated balance controls for live Dhol-Tasha, synthesizers, and stage microphones.
+          </p>
+          <div class="badge bg-dark text-warning border border-warning small">31-Band DSP Equalization</div>
+        </div>
+      </div>
+
+      <!-- Tech 4 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="cyber-card h-100">
+          <div class="brand-icon-box mb-3" style="width: 52px; height: 52px;">
+            <i class="bi bi-lightning-charge-fill fs-3 text-success"></i>
+          </div>
+          <h4 class="text-white fw-bold mb-2">Heavy Mobile Chassis</h4>
+          <p class="small text-muted mb-3" style="line-height: 1.6;">
+            Specially engineered tractor and hydraulic trailer platforms equipped with rubberized vibration dampeners, allowing the entire 24,000W sound wall to move smoothly along road rallies without dislodging hardware.
+          </p>
+          <div class="badge bg-dark text-success border border-success small">Shock-Proof Road-Show Trailer</div>
+        </div>
+      </div>
+
+      <!-- Tech 5 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="cyber-card h-100">
+          <div class="brand-icon-box mb-3" style="width: 52px; height: 52px;">
+            <i class="bi bi-lightbulb-fill fs-3 text-neon-cyan"></i>
+          </div>
+          <h4 class="text-white fw-bold mb-2">380W Sharpy Lights &amp; Smoke</h4>
+          <p class="small text-muted mb-3" style="line-height: 1.6;">
+            Full overhead truss light bar mounting 380W Sharpy beam moving heads, LED RGB matrix blinders, and high-velocity smoke &amp; CO2 blasters to create an electrifying concert atmosphere during night events.
+          </p>
+          <div class="badge bg-dark text-neon-cyan border border-info small">DMX Moving Beams &amp; Cryo Jets</div>
+        </div>
+      </div>
+
+      <!-- Tech 6 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="cyber-card h-100">
+          <div class="brand-icon-box mb-3" style="width: 52px; height: 52px;">
+            <i class="bi bi-plug-fill fs-3 text-neon-violet"></i>
+          </div>
+          <h4 class="text-white fw-bold mb-2">Nitro Connectors &amp; Silent DG</h4>
+          <p class="small text-muted mb-3" style="line-height: 1.6;">
+            Zero power loss guaranteed through original Nitro speakON locking connectors and heavy gauge pure copper wiring. Seamless integration with 62.5 kVA silent diesel generators prevents any power cuts during critical ceremony moments.
+          </p>
+          <div class="badge bg-dark text-neon-violet border border-primary small">Pure Copper &bull; Silent DG Ready</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Occasions We Power -->
+  <div class="p-4 p-md-5 rounded-4 mb-5" style="background: rgba(22, 10, 42, 0.7); border: 1px solid rgba(147, 51, 234, 0.3);">
+    <h3 class="text-white fw-bold mb-4 text-center">Occasions Powered by Chintamani Sound</h3>
+    <div class="row g-4 text-center">
+      <div class="col-md-3 col-6">
+        <div class="p-3">
+          <i class="bi bi-gem fs-2 text-neon-pink mb-2 d-block"></i>
+          <h5 class="text-white fw-bold mb-1">Grand Weddings &amp; Varat</h5>
+          <p class="small text-muted mb-0">Royalty-grade sound for haldi, sangeet, mandap, and road varat processions.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="p-3">
+          <i class="bi bi-fire fs-2 text-warning mb-2 d-block"></i>
+          <h5 class="text-white fw-bold mb-1">Ganesh Utsav &amp; Visarjan</h5>
+          <p class="small text-muted mb-0">High-energy Dolby drops for mandal processions across Satara district.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="p-3">
+          <i class="bi bi-flag-fill fs-2 text-neon-cyan mb-2 d-block"></i>
+          <h5 class="text-white fw-bold mb-1">Shiv Jayanti Rallies</h5>
+          <p class="small text-muted mb-0">Majestic patriotic acoustics and dhol-tasha bass beats for mega city rallies.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="p-3">
+          <i class="bi bi-people-fill fs-2 text-success mb-2 d-block"></i>
+          <h5 class="text-white fw-bold mb-1">Village Festivals &amp; DJ Nights</h5>
+          <p class="small text-muted mb-0">Annual village fairs, cultural celebrations, and youth stage concerts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to action -->
+  <div class="text-center py-4">
+    <h3 class="text-white fw-bold mb-3">Book Chintamani Sound for Your Next Event</h3>
+    <p class="text-muted mb-4 mx-auto" style="max-width: 600px;">
+      Lock your date today with real-time UPI advance booking, or speak directly with owner Harshal Mane for custom setups.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{% url 'booking' %}" class="btn-neon-primary px-4 py-2">
+        <i class="bi bi-calendar-check-fill"></i> Start Online Booking
+      </a>
+      <a href="tel:{{ SOUND_INFO.primary_phone }}" class="btn-neon-outline px-4 py-2">
+        <i class="bi bi-telephone-fill"></i> Call {{ SOUND_INFO.primary_phone }}
+      </a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

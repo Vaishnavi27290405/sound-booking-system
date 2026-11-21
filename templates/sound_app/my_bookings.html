@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Bookings | Chintamani Sound Client Portal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="brand-title display-6 fw-bold text-white mb-1">
+        My Sound Bookings
+      </h1>
+      <p class="text-muted small mb-0">Track your event bookings, rig dispatch statuses, and gatepass invoices.</p>
+    </div>
+    <a href="{% url 'booking' %}" class="btn-neon-primary btn-sm px-4 py-2 mt-3 mt-md-0">
+      <i class="bi bi-calendar2-plus me-1"></i> New Rig Booking
+    </a>
+  </div>
+
+  <div class="row g-4">
+    {% for b in bookings %}
+    <div class="col-lg-6">
+      <div class="cyber-card p-4">
+        <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+          <div>
+            <span class="font-monospace text-neon-cyan fw-bold fs-6">#{{ b.booking_id }}</span>
+            <div class="small text-muted">{{ b.created_at|date:"d M Y" }}</div>
+          </div>
+          <div>
+            <span class="badge {% if b.booking_status == 'CONFIRMED' %}bg-success{% elif b.booking_status == 'RIG_DISPATCHED' %}bg-info text-dark{% else %}bg-warning text-dark{% endif %} px-3 py-2 rounded-pill">
+              {{ b.get_booking_status_display }}
+            </span>
+          </div>
+        </div>
+
+        <h5 class="text-white fw-bold mb-1">{{ b.get_occasion_display }}</h5>
+        <div class="text-light small mb-3">
+          <div><i class="bi bi-calendar-event me-2 text-neon-violet"></i><strong>{{ b.event_date|date:"d F Y" }}</strong></div>
+          <div><i class="bi bi-geo-alt me-2 text-neon-pink"></i>{{ b.venue_name }}, {{ b.taluka_city }}</div>
+          <div><i class="bi bi-speaker me-2 text-neon-cyan"></i>{{ b.package.name }} ({{ b.package.power_rating }})</div>
+        </div>
+
+        <div class="p-3 rounded-3 mb-3" style="background: rgba(13, 2, 33, 0.8); border: 1px solid rgba(147, 51, 234, 0.25);">
+          <div class="d-flex justify-content-between small text-light mb-1">
+            <span>Total Contract:</span>
+            <span class="fw-bold">₹{{ b.total_amount|floatformat:0 }}</span>
+          </div>
+          <div class="d-flex justify-content-between small text-success mb-1">
+            <span>Advance Paid:</span>
+            <span class="fw-bold">₹{{ b.advance_paid|floatformat:0 }}</span>
+          </div>
+          <div class="d-flex justify-content-between small text-muted">
+            <span>Balance Due on Arrival:</span>
+            <span class="fw-bold">₹{{ b.balance_due|floatformat:0 }}</span>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <a href="{% url 'booking_detail' booking_id=b.booking_id %}" class="btn btn-outline-light btn-sm rounded-pill px-3 flex-grow-1">
+            <i class="bi bi-receipt me-1"></i> View Gatepass &amp; Invoice
+          </a>
+          {% if b.payment_status == 'PENDING' %}
+          <a href="{% url 'booking_payment' booking_id=b.booking_id %}" class="btn btn-warning btn-sm rounded-pill px-3">
+            <i class="bi bi-qr-code me-1"></i> Pay Advance
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+      <div class="cyber-card p-5 mx-auto" style="max-width: 500px;">
+        <i class="bi bi-calendar-x fs-1 text-muted mb-3 d-block"></i>
+        <h5 class="text-white fw-bold mb-2">No Bookings Found</h5>
+        <p class="text-muted small mb-4">You have not booked any sound rigs yet. Reserve our Lloyd Lee Dolby sound for your next celebration!</p>
+        <a href="{% url 'booking' %}" class="btn-neon-primary px-4 py-2">
+          Book Sound Rig Now
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}
