@@ -11,11 +11,13 @@ print("Seeding initial data for Chintamani Sound in English...")
 
 # 1. Superuser
 if not User.objects.filter(username='admin').exists():
-    User.objects.create_superuser('admin', 'harshal@chintamanisound.in', 'admin123')
-    print("Created superuser: admin / admin123")
+    # A hosted database never gets the published demo password; set ADMIN_PASSWORD instead.
+    admin_password = os.environ.get('ADMIN_PASSWORD') or (None if os.environ.get('DATABASE_URL') else 'admin123')
+    User.objects.create_superuser('admin', 'harshal@chintamanisound.in', admin_password)
+    print("Created superuser: admin")
 
 # Demo client user
-if not User.objects.filter(username='client').exists():
+if not os.environ.get('DATABASE_URL') and not User.objects.filter(username='client').exists():
     user = User.objects.create_user('client', 'client@example.com', 'client123')
     user.first_name = "Sagar"
     user.last_name = "Patil"

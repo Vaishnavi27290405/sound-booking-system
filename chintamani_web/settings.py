@@ -4,14 +4,29 @@ Configured for Local Development and Cloud / Vercel Deployment.
 """
 
 from pathlib import Path
+import contextlib
+import hashlib
 import os
+import secrets
+import shutil
+import sqlite3
 import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-chintamani-sound-dolby-satara-lloydlee-2026')
+ON_VERCEL = bool(os.environ.get('VERCEL'))
 
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
+SECRET_KEY = os.environ.get('SECRET_KEY')
+if not SECRET_KEY:
+    if not ON_VERCEL:
+        SECRET_KEY = 'django-insecure-local-development-only'
+    elif os.environ.get('DATABASE_URL'):
+        # Must be identical on every serverless instance so stored sessions stay valid.
+        SECRET_KEY = hashlib.sha256(f"django:{os.environ['DATABASE_URL']}".encode()).hexdigest()
+    else:
+        SECRET_KEY = secrets.token_urlsafe(50)
+
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False' if ON_VERCEL else 'True') == 'True'
 
 ALLOWED_HOSTS = ['*']
 
@@ -66,12 +81,14 @@ WSGI_APPLICATION = 'chintamani_web.wsgi.application'
 
 # Database Configuration (Supports SQLite locally and PostgreSQL on Cloud/Vercel)
 SQLITE_PATH = BASE_DIR / 'db.sqlite3'
-if os.environ.get('VERCEL') and not os.environ.get('DATABASE_URL'):
+if ON_VERCEL and not os.environ.get('DATABASE_URL'):
     # Vercel's filesystem is read-only except /tmp, so work on a writable copy of the bundled database.
-    import shutil
     tmp_db = Path('/tmp/db.sqlite3')
     if not tmp_db.exists() and SQLITE_PATH.exists():
         shutil.copy(SQLITE_PATH, tmp_db)
+        # The demo account passwords are published in the README, so they must not work online.
+        with contextlib.closing(sqlite3.connect(tmp_db)) as connection, connection:
+            connection.execute("UPDATE auth_user SET password = '!' WHERE username IN ('admin', 'client')")
     SQLITE_PATH = tmp_db
 
 DATABASES = {
