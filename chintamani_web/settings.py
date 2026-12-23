@@ -65,9 +65,18 @@ TEMPLATES = [
 WSGI_APPLICATION = 'chintamani_web.wsgi.application'
 
 # Database Configuration (Supports SQLite locally and PostgreSQL on Cloud/Vercel)
+SQLITE_PATH = BASE_DIR / 'db.sqlite3'
+if os.environ.get('VERCEL') and not os.environ.get('DATABASE_URL'):
+    # Vercel's filesystem is read-only except /tmp, so work on a writable copy of the bundled database.
+    import shutil
+    tmp_db = Path('/tmp/db.sqlite3')
+    if not tmp_db.exists() and SQLITE_PATH.exists():
+        shutil.copy(SQLITE_PATH, tmp_db)
+    SQLITE_PATH = tmp_db
+
 DATABASES = {
     'default': dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        default=f"sqlite:///{SQLITE_PATH}",
         conn_max_age=600
     )
 }
@@ -89,6 +98,7 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+WHITENOISE_USE_FINDERS = True
 
 STORAGES = {
     "default": {
